@@ -16,6 +16,4 @@ To connect to this GNS server using a Java client, we will use a simple client [
 
 `bin/gpClient.sh edu.umass.cs.gnsclient.examples.ClientExample`
 
-A properties file that at the minimum describes the set of distributed nodes comprising the GNS is necessary. We will use the properties file corresponding to a single replica listening on the loopback interface in this example as follows.
-
-The properties file above contains one active replica and one reconfigurator listed on lines respectively starting with <tt>active.</tt> and <tt>reconfigurator.</tt> respectively. After starting the servers as above, wait till the console output shows both nodes as "ready".
+TBD.
