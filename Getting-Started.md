@@ -61,7 +61,7 @@ bin/gpServer.sh -DgigapaxosConfig=conf/gnsserver.3local.properties restart all
 bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.3local.properties edu.umass.cs.gnsclient.examples.ClientExample
 ```
 
-### Distributed (remote) GNS 
+### Distributed GNS 
 Firing up distributed GNS servers on remote machines is nearly identical. It is necessary that the username on all of the remote machines is the same and, if different from the current shell's username, it must be specified using the USERNAME property in the properties file. It is convenient to set up passwordless ssh a priori from the local machine to the remote hosts, otherwise the script will prompt for a password for each remote host.
 
 ```
