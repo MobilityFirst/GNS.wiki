@@ -3,17 +3,44 @@
 ### Obtaining GNS
 Download the latest, stable, binary-only package from the [GNS releases page](https://github.com/MobilityFirst/GNS/releases).
 
-### Starting a single-node, local GNS server
+### Single-node, local GNS server
 The GNS is a gigapaxos application, which means that gigapaxos is the distributed engine responsible for replicating and reconfiguring GNS replica nodes as needed. The GNS uses mongodb as its underlying database by default, so it is necessary to have mongodb running (on localhost and its default port) before starting the GNS. If mongodb is not already running, refer to the [mongodb installation instructions page](https://docs.mongodb.com/manual/installation/) to set that up (recommended). If you prefer to not use mongodb for now, refer to the instructions further below to run the GNS in the in-memory database mode (not recommended for production use). 
 
 Start a single-node, local GNS server as 
 
 `bin/gpServer.sh restart all`
 
-To connect to this GNS server using the command-line interface (CLI), refer to the [CLI introduction page](.).
+To connect to this GNS server using the command-line interface (CLI), refer to the [CLI introduction page TBD](.).
 
-To connect to this GNS server using a Java client, we will use a simple client [ClientExample](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/examples/ClientExample.java) [(doc)](http://mobilityfirst.github.io/GNS/doc/edu/umass/cs/gnsclient/examples/ClientExample.html) that creates a record keyed by a globally unique identifier (GUID), performs a few field reads and writes, and deletes the record. Run the example client as
+### Simple client example
+To connect to the GNS server above using a Java client, we will use a simple client, [ClientExample](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/examples/ClientExample.java) [(doc)](http://mobilityfirst.github.io/GNS/doc/edu/umass/cs/gnsclient/examples/ClientExample.html), that creates a record keyed by a globally unique identifier (GUID), performs a few field reads and writes, and deletes the record. Run this example client as
 
 `bin/gpClient.sh edu.umass.cs.gnsclient.examples.ClientExample`
 
-TBD.
+The client's output should be self-explanatory and should exit gracefully with a success message. If it runs into exceptions, refer to this [troubleshooting TBD](.) page for common possible reasons.
+
+### In-memory database mode
+If you prefer to not use mongodb, uncomment or enter <tt>IN_MEMORY_DB=true</tt> in the default configuration properties file, gigapaxos.properties.
+
+***
+### Configuration properties overview
+The gigapaxos server script <tt>gpServer.sh</tt> script above looks for a properties file named gigapaxos.properties by default in the current directory and, if not found, in the <tt>./conf/</tt> subdirectory. A detailed explanation of gigapaxos properties is at the [gigapaxos properties TBD](.) page. We just need to observe here that the <tt>APPLICATION</tt> is GNSApp and the file specifies a single _reconfigurator_ and a single _active_ replica, both listening on localhost ports. Both gigapaxos- and GNS-specific properties are specified in the same properties file.
+
+In general, the client and server are expected to use different properties files. The above example involved both the server and client use the same file, <tt>./gigapaxos.properties</tt>, for simplicity. Verify that the behavior is the same as above with the following commands each of which explicitly specifies the corresponding properties file.
+
+`bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties restart all`
+
+`bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties edu.umass.cs.gnsclient.examples.ClientExample`
+
+### Multi-node, local GNS servers
+`bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.local.properties restart all`
+
+`bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.server.local.properties edu.umass.cs.gnsclient.examples.ClientExample`
+
+### Distributed (remote) GNS servers
+Firing up distributed GNS servers on remote machines is very similar. It is necessary that the username on the remote machines is the same and, if different from the current shell's username, it must be specified using the USERNAME=user property in the properties file. It is also convenient to set up passwordless ssh a priori from the local machine to the remote hosts, otherwise the script will prompt for a password for each remote host.
+
+`bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.ec2.properties restart all`
+
+`bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.server.ec2.properties edu.umass.cs.gnsclient.examples.ClientExample`
+
