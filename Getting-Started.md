@@ -32,12 +32,12 @@ In general, the client and server are expected to use different properties files
 
 `bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.client.singleNode.local.properties edu.umass.cs.gnsclient.examples.ClientExample`
 
-### Multi-node, local GNS servers
+### Multi-node, local GNS
 `bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.local.properties restart all`
 
 `bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.server.local.properties edu.umass.cs.gnsclient.examples.ClientExample`
 
-### Distributed (remote) GNS servers
+### Distributed (remote) GNS 
 Firing up distributed GNS servers on remote machines is very similar. It is necessary that the username on all of the remote machines is the same and, if different from the current shell's username, it must be specified using the USERNAME=user property in the properties file. It is also convenient to set up passwordless ssh a priori from the local machine to the remote hosts, otherwise the script will prompt for a password for each remote host.
 
 `bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.ec2.properties restart all`
