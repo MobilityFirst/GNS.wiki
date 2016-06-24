@@ -50,7 +50,7 @@ bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.
 bin/gpServer.sh -DgigapaxosConfig=conf/gnsserver.1local.properties stop all
 ```
 
-For safety, many gigapaxos properties, especially node names and addresses, can not be manually changed after bootstrap. The best practice is to create a fresh server install in a new directory or to specify a different data directory in order to change the set of servers or the properties file. The server names in the multi-node, local properties file <tt>gigapaxos.server.local.properties</tt> have no overlap with those in the single-node, local properties file used above, so we can re-use the same installation directory, but we do need to stop any already running servers before starting new ones in order to avoid port conflicts.
+For safety, many gigapaxos properties, especially node names and addresses, can not be manually changed after bootstrap. The best practice is to create a fresh server install in a new directory or to specify a different data directory in order to change the set of servers or the properties file. The server names in the multi-node, local properties file <tt>gnsserver.3local.properties</tt> below have no overlap with those in the single-node, local properties file used above, so we can re-use the same installation directory, but we do need to stop any already running servers before starting new ones in order to avoid port conflicts.
 
 ### Multi-node, local GNS
 Stop any previously started GNS servers by issuing <tt>stop all</tt> with the corresponding properties file. Then start a 3-replicated GNS server as
