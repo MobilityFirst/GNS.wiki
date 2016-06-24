@@ -30,7 +30,7 @@ In general, the client and server are expected to use different properties files
 
 `bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties restart all`
 
-`bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties edu.umass.cs.gnsclient.examples.ClientExample`
+`bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.client.singleNode.local.properties edu.umass.cs.gnsclient.examples.ClientExample`
 
 ### Multi-node, local GNS servers
 `bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.local.properties restart all`
