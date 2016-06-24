@@ -35,12 +35,12 @@ The GNS server can be stopped as
 bin/gpServer.sh stop all
 ```
 
-The above commands were intentionally designed to be simple, but it is important to understand what happened underneath the covers, which we do next by understanding how configuration properties are specified.
+The above commands were intentionally designed to be simple, but it is important to understand what happened underneath the covers in order to be able to run a distributed server setup, which we do next by understanding how configuration properties are specified.
 
 ### Configuration properties overview
 The gigapaxos server script `gpServer.sh` script above looks for a properties file named `gigapaxos.properties` by default in the current directory and, if not found, in the `./conf/` subdirectory. A detailed explanation of gigapaxos properties is at the [gigapaxos properties TBD](.) page. We just need to observe here that the `APPLICATION` is GNSApp and the file specifies a single _reconfigurator_ and a single _active_ replica, both listening on localhost ports. Both gigapaxos- and GNS-specific properties are specified in the same properties file.
 
-In general, the client and server are expected to use different properties files. The above example involved both the server and client using the same file, `./gigapaxos.properties`, for simplicity. Verify that the behavior is the same as above with the following commands each of which explicitly specifies the corresponding properties file. Note that <tt>restart</tt> is equivalent to a <tt>stop</tt> followed by a <tt>start</tt>.
+In general, the client and server are expected to use different property files. The above example involved both the server and client using the same file, `./gigapaxos.properties`, for simplicity. Verify that the behavior is the same as above with the following commands each of which explicitly specifies the corresponding properties file. Note that <tt>restart</tt> is equivalent to a <tt>stop</tt> followed by a <tt>start</tt>.
 
 ```
 bin/gpServer.sh -DgigapaxosConfig=conf/gnsserver.1local.properties restart all
