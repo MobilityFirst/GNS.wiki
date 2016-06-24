@@ -43,11 +43,11 @@ The gigapaxos server script `gpServer.sh` script above looks for a properties fi
 In general, the client and server are expected to use different properties files. The above example involved both the server and client using the same file, `./gigapaxos.properties`, for simplicity. Verify that the behavior is the same as above with the following commands each of which explicitly specifies the corresponding properties file. Note that <tt>restart</tt> is equivalent to a <tt>stop</tt> followed by a <tt>start</tt>.
 
 
-    bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties restart all
+`bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties restart all`
 
-    bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.client.singleNode.local.properties edu.umass.cs.gnsclient.examples.ClientExample
+`bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.client.singleNode.local.properties edu.umass.cs.gnsclient.examples.ClientExample`
 
-    bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties stop all
+`bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties stop all`
 
 For safety, many gigapaxos properties, especially node names and addresses, can not be manually changed after bootstrap. The best practice is to create a fresh server install in a new directory or to specify a different data directory in order to change the set of servers or the properties file. The server names in the multi-node, local properties file <tt>gigapaxos.server.local.properties</tt> have no overlap with those in the single-node, local properties file used above, so we can re-use the same installation directory. But we do need to stop any already running servers before starting new ones in order to avoid port conflicts.
 
