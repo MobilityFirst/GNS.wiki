@@ -17,7 +17,7 @@ To connect to the GNS server above using a Java client, we will use a simple cli
 
 `bin/gpClient.sh edu.umass.cs.gnsclient.examples.ClientExample`
 
-The client's output should be self-explanatory and should exit gracefully with a success message. If it runs into exceptions, refer to this [troubleshooting TBD](.) page for common possible reasons.
+The client's output should be self-explanatory and it should exit gracefully with a success message. If it runs into exceptions, refer to this [troubleshooting TBD](.) page for common possible reasons.
 
 ### In-memory database mode
 If you prefer to not use mongodb, uncomment or enter <tt>IN_MEMORY_DB=true</tt> in the default configuration properties file, gigapaxos.properties. Using the in-memory mode does not affect durability as that is ensured by gigapaxos, however, the database size will be limited by memory, so it is not recommended for production use.
