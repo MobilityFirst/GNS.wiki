@@ -10,7 +10,7 @@ The GNS is a gigapaxos application, which means that gigapaxos is the distribute
 Start a single-node, local GNS server as 
 
 ```
-bin/gpServer.sh restart all
+bin/gpServer.sh start all
 ```
 
 To connect to this GNS server using the command-line interface (CLI), refer to the [CLI introduction page TBD](.).
@@ -40,21 +40,21 @@ bin/gpServer.sh stop all
 ### Configuration properties overview
 The gigapaxos server script `gpServer.sh` script above looks for a properties file named `gigapaxos.properties` by default in the current directory and, if not found, in the `./conf/` subdirectory. A detailed explanation of gigapaxos properties is at the [gigapaxos properties TBD](.) page. We just need to observe here that the `APPLICATION` is GNSApp and the file specifies a single _reconfigurator_ and a single _active_ replica, both listening on localhost ports. Both gigapaxos- and GNS-specific properties are specified in the same properties file.
 
-In general, the client and server are expected to use different properties files. The above example involved both the server and client using the same file, `./gigapaxos.properties`, for simplicity. Verify that the behavior is the same as above with the following commands each of which explicitly specifies the corresponding properties file.
+In general, the client and server are expected to use different properties files. The above example involved both the server and client using the same file, `./gigapaxos.properties`, for simplicity. Verify that the behavior is the same as above with the following commands each of which explicitly specifies the corresponding properties file. Note that <tt>restart</tt> is equivalent to a <tt>stop</tt> followed by a <tt>start</tt>.
 
 ```
 bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties restart all
 
 bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.client.singleNode.local.properties edu.umass.cs.gnsclient.examples.ClientExample
+
+bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties stop all
 ```
 
-For safety, many gigapaxos properties, especially node names and addresses, can not be manually changed after bootstrap. So it is best to create a fresh server install in a new directory in order to change the properties or use a different properties file for the different server configurations below. Alternatively, you can use the following command to clear all state created by the current install before proceeding to use a different properties file as in the multi-node example below.
-
-```
-bin/gpServer.sh clear all
-```
+For safety, many gigapaxos properties, especially node names and addresses, can not be manually changed after bootstrap. The best practice is to create a fresh server install in a new directory or to specify a different data directory in order to change the set of servers or the properties file. The server names in the multi-node, local properties file <tt>gigapaxos.server.local.properties</tt> have no overlap with those in the single-node, local properties file used above, so we can re-use the same installation directory. But we do need to stop any already running servers before starting new ones in order to avoid port conflicts.
 
 ### Multi-node, local GNS
+Stop any previously started GNS servers by issuing <tt>stop all</tt> with the corresponding properties file. Then start a 3-replicated GNS server as
+
 ```
 bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.local.properties restart all
 
@@ -62,7 +62,7 @@ bin/gpClient.sh -DgigapaxosConfig=conf/gigapaxos.server.local.properties edu.uma
 ```
 
 ### Distributed (remote) GNS 
-Firing up distributed GNS servers on remote machines is very similar. It is necessary that the username on all of the remote machines is the same and, if different from the current shell's username, it must be specified using the USERNAME property in the properties file. It is convenient to set up passwordless ssh a priori from the local machine to the remote hosts, otherwise the script will prompt for a password for each remote host.
+Firing up distributed GNS servers on remote machines is nearly identical. It is necessary that the username on all of the remote machines is the same and, if different from the current shell's username, it must be specified using the USERNAME property in the properties file. It is convenient to set up passwordless ssh a priori from the local machine to the remote hosts, otherwise the script will prompt for a password for each remote host.
 
 ```
 bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.ec2.properties restart all
