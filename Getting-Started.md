@@ -26,7 +26,7 @@ If you prefer to not use mongodb, uncomment or enter <tt>IN_MEMORY_DB=true</tt> 
 ### Configuration properties overview
 The gigapaxos server script <tt>gpServer.sh</tt> script above looks for a properties file named gigapaxos.properties by default in the current directory and, if not found, in the <tt>./conf/</tt> subdirectory. A detailed explanation of gigapaxos properties is at the [gigapaxos properties TBD](.) page. We just need to observe here that the <tt>APPLICATION</tt> is GNSApp and the file specifies a single _reconfigurator_ and a single _active_ replica, both listening on localhost ports. Both gigapaxos- and GNS-specific properties are specified in the same properties file.
 
-In general, the client and server are expected to use different properties files. The above example involved both the server and client use the same file, <tt>./gigapaxos.properties</tt>, for simplicity. Verify that the behavior is the same as above with the following commands each of which explicitly specifies the corresponding properties file.
+In general, the client and server are expected to use different properties files. The above example involved both the server and client using the same file, <tt>./gigapaxos.properties</tt>, for simplicity. Verify that the behavior is the same as above with the following commands each of which explicitly specifies the corresponding properties file.
 
 `bin/gpServer.sh -DgigapaxosConfig=conf/gigapaxos.server.singleNode.local.properties restart all`
 
