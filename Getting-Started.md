@@ -1,4 +1,4 @@
-Prerequisites: <tt>JRE1.8+, bash, mongodb</tt> (optional).
+Prerequisites: <tt>JRE1.8+</tt>, <tt>bash</tt>, <tt>mongodb</tt> (optional).
 
 ### Obtaining GNS
 Download the latest, stable, binary-only package from the [GNS releases page](https://github.com/MobilityFirst/GNS/releases).
