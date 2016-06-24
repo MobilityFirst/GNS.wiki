@@ -1,5 +1,3 @@
-## Getting started
-
 Prerequisites: <tt>JRE1.8+, bash, mongodb</tt> (optional).
 
 ### Obtaining GNS
