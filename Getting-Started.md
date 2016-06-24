@@ -24,6 +24,8 @@ If you prefer to not use mongodb, uncomment or enter <tt>IN_MEMORY_DB=true</tt> 
 
 ### Stopping GNS server(s)
 
+The GNS server can be stopped as
+
 `bin/gpServer.sh stop all`
 
 ***
