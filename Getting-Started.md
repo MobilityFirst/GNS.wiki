@@ -13,7 +13,7 @@ Start a single-node, local GNS server as
 bin/gpServer.sh start all
 ```
 
-To connect to this GNS server using the command-line interface (CLI), refer to the [CLI introduction page TBD](.).
+To connect to this GNS server using the command-line interface (CLI), refer to the [CLI introduction page](https://github.com/MobilityFirst/GNS/wiki/Command-Line-Interface).
 
 ### Simple client example
 To connect to the GNS server above using a Java client, we will use a simple client, [ClientExample](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/examples/ClientExample.java) [(doc)](http://mobilityfirst.github.io/GNS/doc/edu/umass/cs/gnsclient/examples/ClientExample.html), that creates a record keyed by a globally unique identifier (GUID), performs a few field reads and writes, and deletes the record. Run this example client as
