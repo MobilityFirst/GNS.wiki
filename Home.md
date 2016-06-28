@@ -1,1 +1,3 @@
-Welcome to the GNS wiki!
+[Getting Started](https://github.com/MobilityFirst/GNS/wiki/Getting-Started)
+
+[Command-Line Interface](https://github.com/MobilityFirst/GNS/wiki/Command-Line-Interface)
