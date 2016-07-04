@@ -1,4 +1,4 @@
-Prerequisites: `JDK1.8+`, `ant`
+Prerequisites: `JDK1.8+`, `ant1.9+`
 
 Download the latest stable source package from the [GNS releases page](https://github.com/MobilityFirst/GNS/releases) or download the latest (possible unstable) [github commit](https://github.com/MobilityFirst/GNS) and compile as follows (replacing '*' in the second line with the version number of the download):
 ```
